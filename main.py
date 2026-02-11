@@ -5,6 +5,8 @@ from piper import PiperVoice
 import wave
 import base64
 import tempfile
+import os
+from huggingface_hub import hf_hub_download
 
 app = FastAPI(title="Spanish (Argentina) TTS API")
 
@@ -17,8 +19,19 @@ app.add_middleware(
     allow_headers=["*"],  # Allows all headers
 )
 
+# Hugging Face model details
+HF_MODEL_REPO = "csukuangfj/vits-piper-es_AR-daniela-high"
+ONNX_FILE = "es_AR-daniela-high.onnx"
+JSON_FILE = "es_AR-daniela-high.onnx.json"
+
+# Download model files from Hugging Face
+print(f"Downloading model {ONNX_FILE} from {HF_MODEL_REPO}...")
+onnx_model_path = hf_hub_download(repo_id=HF_MODEL_REPO, filename=ONNX_FILE)
+print(f"Downloading config {JSON_FILE} from {HF_MODEL_REPO}...")
+json_config_path = hf_hub_download(repo_id=HF_MODEL_REPO, filename=JSON_FILE)
+
 # تحميل الموديل
-voice = PiperVoice.load("es_AR-daniela-high.onnx")
+voice = PiperVoice.load(onnx_model_path, json_config_path)
 
 class TextRequest(BaseModel):
     text: str

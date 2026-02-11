@@ -4,3 +4,4 @@ torch
 soundfile
 pydantic
 piper-tts
+huggingface_hub
